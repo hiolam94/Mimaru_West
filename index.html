@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>MIMARU 大阪心齋橋 WEST 隨身生活與醫療指南 (2026精簡版)</title>
+  <style>
+    /* ==========================================================================
+       1. 設計系統與色彩變數（Mobile-First 高對比護眼配色，無外部依賴）
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      /* 酒店主視覺 */
+      --hotel-primary: #BE123C;
+      --hotel-bg: #FFF1F2;
+
+      /* 分類標籤配色 */
+      --cat-mall-text: #4338CA;
+      --cat-mall-bg: #EEF2FF;
+      --cat-mall-border: #C7D2FE;
+      --cat-mall-pin: #4F46E5;
+
+      --cat-food-text: #B45309;
+      --cat-food-bg: #FEF3C7;
+      --cat-food-border: #FDE68A;
+      --cat-food-pin: #F59E0B;
+
+      --cat-cvs-text: #047857;
+      --cat-cvs-bg: #D1FAE5;
+      --cat-cvs-border: #A7F3D0;
+      --cat-cvs-pin: #10B981;
+
+      --cat-super-text: #0E7490;
+      --cat-super-bg: #CFFAFE;
+      --cat-super-border: #A5F3FC;
+      --cat-super-pin: #06B6D4;
+
+      --cat-engmed-text: #1D4ED8;
+      --cat-engmed-bg: #DBEAFE;
+      --cat-engmed-border: #BFDBFE;
+      --cat-engmed-pin: #2563EB;
+
+      --cat-clinic-text: #6D28D9;
+      --cat-clinic-bg: #EDE9FE;
+      --cat-clinic-border: #DDD6FE;
+      --cat-clinic-pin: #7C3AED;
+
+      --cat-er-text: #B91C1C;
+      --cat-er-bg: #FEE2E2;
+      --cat-er-border: #FECACA;
+      --cat-er-pin: #DC2626;
+
+      --cat-pharm-text: #BE185D;
+      --cat-pharm-bg: #FCE7F3;
+      --cat-pharm-border: #FBCFE8;
+      --cat-pharm-pin: #DB2777;
+
+      /* 交通徽章配色 */
+      --tr-walk-bg: #F1F5F9;
+      --tr-walk-text: #334155;
+      --tr-walk-border: #CBD5E1;
+
+      --tr-sub-bg: #EFF6FF;
+      --tr-sub-text: #1D4ED8;
+      --tr-sub-border: #93C5FD;
+
+      --tr-taxi-bg: #FEF3C7;
+      --tr-taxi-text: #92400E;
+      --tr-taxi-border: #FCD34D;
+
+      /* 按鈕色系 */
+      --gmap-blue: #1A73E8;
+      --gmap-transit: #0284C7;
+      --taxi-amber: #D97706;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. 頂部固定列 (Sticky Header)
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 12px 8px;
+    }
+
+    .hotel-hub {
+      background: var(--hotel-bg);
+      border: 1px solid #FECDD3;
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+    }
+
+    .hotel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hotel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--hotel-primary);
+    }
+
+    .rev-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #9F1239;
+      background: #FFE4E6;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .hotel-subtitle {
+      margin: 2px 0 7px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .hub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 6px;
+    }
+
+    .hub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 38px;
+      padding: 4px 6px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .hub-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hub-btn-hotel {
+      background-color: var(--hotel-primary);
+      color: #FFFFFF;
+    }
+
+    .hub-btn-taxi {
+      background-color: #F59E0B;
+      color: #0F172A;
+    }
+
+    /* 搜尋列 */
+    .search-map-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 34px 0 32px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gmap-blue);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-toggle-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid #0F172A;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-toggle-map.active {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    /* 橫向篩選列 */
+    .scroll-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 5px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      flex-shrink: 0;
+      height: 35px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cat-tab .count-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .cat-tab.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .cat-tab.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      height: 31px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .filter-pill.active {
+      background: #EFF6FF;
+      color: var(--gmap-blue);
+      border-color: var(--gmap-blue);
+      font-weight: 800;
+    }
+
+    .scenario-pill.active {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       3. 主內容區、互動地圖與統計列
+       ========================================================================== */
+    .main-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 12px 48px;
+    }
+
+    .map-drawer {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .map-drawer.open {
+      display: block;
+    }
+
+    .map-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .svg-wrapper {
+      position: relative;
+      width: 100%;
+      background: #ECEAE4;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .svg-wrapper svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .map-zoom-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-hint {
+      padding: 7px 12px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .map-pin-group {
+      cursor: pointer;
+    }
+
+    .map-pin-group.selected circle.pin-bg {
+      stroke: #0F172A;
+      stroke-width: 3.5;
+    }
+
+    .result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-reset-filters {
+      background: none;
+      border: none;
+      color: var(--gmap-blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* ==========================================================================
+       4. 地點卡片與交通標籤／雙按鈕導航列
+       ========================================================================== */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .place-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      border-left-width: 5px;
+      box-shadow: var(--shadow-sm);
+      padding: 13px;
+      scroll-margin-top: 255px;
+    }
+
+    .place-card.highlight-card {
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.35), var(--shadow-md);
+    }
+
+    .border-mall { border-left-color: var(--cat-mall-pin); }
+    .border-food { border-left-color: var(--cat-food-pin); }
+    .border-cvs { border-left-color: var(--cat-cvs-pin); }
+    .border-super { border-left-color: var(--cat-super-pin); }
+    .border-engmed { border-left-color: var(--cat-engmed-pin); }
+    .border-clinic { border-left-color: var(--cat-clinic-pin); }
+    .border-er { border-left-color: var(--cat-er-pin); }
+    .border-pharm { border-left-color: var(--cat-pharm-pin); }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-num {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .badge-mall { color: var(--cat-mall-text); background: var(--cat-mall-bg); border-color: var(--cat-mall-border); }
+    .badge-food { color: var(--cat-food-text); background: var(--cat-food-bg); border-color: var(--cat-food-border); }
+    .badge-cvs { color: var(--cat-cvs-text); background: var(--cat-cvs-bg); border-color: var(--cat-cvs-border); }
+    .badge-super { color: var(--cat-super-text); background: var(--cat-super-bg); border-color: var(--cat-super-border); }
+    .badge-engmed { color: var(--cat-engmed-text); background: var(--cat-engmed-bg); border-color: var(--cat-engmed-border); }
+    .badge-clinic { color: var(--cat-clinic-text); background: var(--cat-clinic-bg); border-color: var(--cat-clinic-border); }
+    .badge-er { color: var(--cat-er-text); background: var(--cat-er-bg); border-color: var(--cat-er-border); }
+    .badge-pharm { color: var(--cat-pharm-text); background: var(--cat-pharm-bg); border-color: var(--cat-pharm-border); }
+
+    .badge-rating {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #FCD34D;
+    }
+
+    /* 交通建議徽章 */
+    .badge-tr-walk {
+      background: var(--tr-walk-bg);
+      color: var(--tr-walk-text);
+      border-color: var(--tr-walk-border);
+    }
+
+    .badge-tr-subway {
+      background: var(--tr-sub-bg);
+      color: var(--tr-sub-text);
+      border-color: var(--tr-sub-border);
+      font-weight: 800;
+    }
+
+    .badge-tr-taxi {
+      background: var(--tr-taxi-bg);
+      color: var(--tr-taxi-text);
+      border-color: var(--tr-taxi-border);
+      font-weight: 800;
+    }
+
+    .btn-fav {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: #94A3B8;
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-fav.saved {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #D97706;
+    }
+
+    .place-name {
+      margin: 0 0 2px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .place-subtype {
+      margin: 0 0 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 17px;
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    .info-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .feature-box {
+      background: #F8FAFC;
+      border-left: 3px solid #94A3B8;
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.8px;
+      color: var(--text-main);
+      margin: 2px 0;
+      line-height: 1.52;
+    }
+
+    .phone-action-row {
+      margin-bottom: 8px;
+    }
+
+    .btn-call-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background-color: #ECFDF5;
+      color: #047857;
+      border: 1.5px solid #6EE7B7;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* 雙按鈕導航列：Google 地圖路線 / 給司機看 */
+    .card-actions-two {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.96);
+    }
+
+    .btn-gmap-walk {
+      background-color: var(--gmap-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-gmap-transit {
+      background-color: var(--gmap-transit);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-taxi-card {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-guide-card {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-guide-card h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .footer-guide-card p {
+      margin: 4px 0;
+    }
+
+    /* ==========================================================================
+       5. 全螢幕「🚕 給日本計程車司機看」大字卡彈窗 (Taxi Modal)
+       ========================================================================== */
+    .taxi-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .taxi-modal-backdrop.open {
+      display: flex;
+    }
+
+    .taxi-modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 4px solid #F59E0B;
+      padding: 20px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .taxi-modal-kicker {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .taxi-jp-greeting {
+      font-size: 17px;
+      font-weight: 800;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+
+    .taxi-jp-address {
+      font-size: 23px;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.4;
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin: 0 0 12px;
+      word-break: break-word;
+    }
+
+    .taxi-jp-dest {
+      font-size: 26px;
+      font-weight: 900;
+      color: #BE123C;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      word-break: break-word;
+    }
+
+    .taxi-jp-please {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 14px;
+    }
+
+    .taxi-zh-note {
+      font-size: 13px;
+      color: #475569;
+      background: #FFFBEB;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .taxi-modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-taxi-action {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-taxi-copy {
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .btn-taxi-close {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. 頂部固定列 (Sticky Header)
+       ======================================================================== -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="hotel-hub">
+        <div class="hotel-title-row">
+          <h1 class="hotel-title">MIMARU 大阪心齋橋 WEST 隨身指南</h1>
+          <span class="rev-tag">2026精簡版</span>
+        </div>
+        <p class="hotel-subtitle">〒550-0013 大阪市西区新町1-24-1 · 44個已核對周邊地點</p>
+        <div class="hub-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=34.6761917,135.4958782&travelmode=walking" class="hub-btn hub-btn-hotel">
+            🏨 回酒店
+          </a>
+          <button type="button" id="btnHotelTaxiCard" class="hub-btn hub-btn-taxi">
+            🚕 給司機看酒店
+          </button>
+        </div>
+      </div>
+
+      <!-- 搜尋框 + 周邊位置圖按鈕 -->
+      <div class="search-map-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜尋店名、牛丼、烏冬、地鐵、的士、中文、授乳室..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="清除搜尋">✕</button>
+        </div>
+        <button type="button" id="toggleMapBtn" class="btn-toggle-map" aria-expanded="false">
+          🗺️ 位置圖
+        </button>
+      </div>
+
+      <!-- 十大分類篩選標籤 -->
+      <div class="scroll-row" id="categoryTabs" role="tablist">
+        <button type="button" class="cat-tab active" data-cat="ALL">全部 <span class="count-badge" id="cnt-ALL">44</span></button>
+        <button type="button" class="cat-tab" data-cat="FAV">⭐ 我的收藏 <span class="count-badge" id="cnt-FAV">0</span></button>
+        <button type="button" class="cat-tab" data-cat="親子餐廳">🍜 親子餐廳 <span class="count-badge" id="cnt-親子餐廳">20</span></button>
+        <button type="button" class="cat-tab" data-cat="便利店">🏪 便利店 <span class="count-badge" id="cnt-便利店">3</span></button>
+        <button type="button" class="cat-tab" data-cat="超市">🛒 超市 <span class="count-badge" id="cnt-超市">2</span></button>
+        <button type="button" class="cat-tab" data-cat="商場／商店街">🛍️ 商場／商店街 <span class="count-badge" id="cnt-商場／商店街">6</span></button>
+        <button type="button" class="cat-tab" data-cat="英文醫療">🏥 英文醫療 <span class="count-badge" id="cnt-英文醫療">5</span></button>
+        <button type="button" class="cat-tab" data-cat="綜合診所">🩺 綜合診所 <span class="count-badge" id="cnt-綜合診所">3</span></button>
+        <button type="button" class="cat-tab" data-cat="夜間急診">🚨 夜間急診 <span class="count-badge" id="cnt-夜間急診">1</span></button>
+        <button type="button" class="cat-tab" data-cat="藥店">💊 藥店 <span class="count-badge" id="cnt-藥店">3</span></button>
+      </div>
+
+      <!-- 距離分區篩選列 -->
+      <div class="scroll-row" id="zonePills">
+        <button type="button" class="filter-pill active" data-zone="ALL">全部距離</button>
+        <button type="button" class="filter-pill" data-zone="1–3 分鐘內">1–3 分鐘內</button>
+        <button type="button" class="filter-pill" data-zone="3–6 分鐘">3–6 分鐘</button>
+        <button type="button" class="filter-pill" data-zone="7–12 分鐘">7–12 分鐘</button>
+        <button type="button" class="filter-pill" data-zone="12 分鐘以上 / 地鐵">12 分鐘以上 / 地鐵</button>
+      </div>
+
+      <!-- 交通建議篩選列 -->
+      <div class="scroll-row" id="scenarioPills">
+        <button type="button" class="filter-pill scenario-pill active" data-scene="ALL">全部交通方式</button>
+        <button type="button" class="filter-pill scenario-pill" data-scene="SUBWAY">🚇 建議搭地鐵</button>
+        <button type="button" class="filter-pill scenario-pill" data-scene="TAXI">🚕 深夜建議的士</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. 主內容區
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- 可收合互動式 SVG 周邊位置示意圖 -->
+    <section id="mapDrawer" class="map-drawer" aria-label="周邊位置示意圖">
+      <div class="map-card">
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#BE123C;"></span>MIMARU 酒店</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span>親子餐廳</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#10B981;"></span>便利店/超市</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#4F46E5;"></span>商場/商店街</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>醫療/藥店</span>
+        </div>
+
+        <div class="svg-wrapper">
+          <svg id="neighborhoodSvg" viewBox="0 0 760 620" xmlns="http://www.w3.org/2000/svg" aria-label="MIMARU 大阪心齋橋 WEST 周邊位置示意圖">
+            <defs>
+              <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.28" />
+              </filter>
+            </defs>
+
+            <g id="mapViewportGroup">
+              <rect x="-400" y="-400" width="1600" height="1420" fill="#ECEAE4" />
+
+              <!-- 街廓建築方塊 -->
+              <g fill="#F6F5F0" stroke="#E2DFD7" stroke-width="1">
+                <rect x="20" y="30" width="110" height="145" rx="6" />
+                <rect x="20" y="190" width="110" height="80" rx="6" />
+                <rect x="20" y="290" width="110" height="115" rx="6" />
+                <rect x="20" y="435" width="110" height="145" rx="6" />
+
+                <rect x="156" y="30" width="144" height="145" rx="6" />
+                <rect x="156" y="190" width="144" height="80" rx="6" />
+                <rect x="156" y="290" width="144" height="115" rx="6" />
+                <rect x="156" y="435" width="144" height="145" rx="6" />
+
+                <rect x="322" y="30" width="76" height="145" rx="6" />
+                <rect x="322" y="190" width="76" height="80" rx="6" />
+                <rect x="322" y="290" width="76" height="115" rx="6" />
+                <rect x="322" y="435" width="76" height="145" rx="6" />
+
+                <rect x="424" y="30" width="115" height="145" rx="6" />
+                <rect x="424" y="190" width="115" height="80" rx="6" />
+                <rect x="424" y="290" width="115" height="115" rx="6" />
+                <rect x="424" y="435" width="115" height="145" rx="6" />
+
+                <rect x="565" y="30" width="170" height="145" rx="6" />
+                <rect x="565" y="190" width="170" height="80" rx="6" />
+                <rect x="565" y="290" width="170" height="115" rx="6" />
+                <rect x="565" y="435" width="170" height="145" rx="6" />
+              </g>
+
+              <!-- 次要街道 -->
+              <g stroke="#FFFFFF" stroke-linecap="round">
+                <line x1="10" y1="182" x2="750" y2="182" stroke-width="11" />
+                <line x1="10" y1="280" x2="750" y2="280" stroke-width="13" />
+                <line x1="311" y1="15" x2="311" y2="595" stroke-width="14" />
+              </g>
+
+              <!-- 心齋橋筋商店街 -->
+              <line x1="608" y1="15" x2="608" y2="595" stroke="#818CF8" stroke-width="14" stroke-dasharray="6 4" opacity="0.55" />
+
+              <!-- 主要幹道 -->
+              <g stroke="#E5A93B" stroke-linecap="round">
+                <line x1="10" y1="420" x2="750" y2="420" stroke-width="24" />
+                <line x1="411" y1="15" x2="411" y2="595" stroke-width="22" />
+                <line x1="143" y1="15" x2="143" y2="595" stroke-width="20" />
+                <line x1="552" y1="15" x2="552" y2="595" stroke-width="22" />
+              </g>
+
+              <g stroke="#FDE293" stroke-linecap="round">
+                <line x1="10" y1="420" x2="750" y2="420" stroke-width="20" />
+                <line x1="411" y1="15" x2="411" y2="595" stroke-width="18" />
+                <line x1="143" y1="15" x2="143" y2="595" stroke-width="16" />
+                <line x1="552" y1="15" x2="552" y2="595" stroke-width="18" />
+              </g>
+
+              <!-- 街道名稱 -->
+              <g font-size="10" font-weight="800" fill="#78350F">
+                <rect x="210" y="411" width="110" height="17" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8" />
+                <text x="265" y="423" text-anchor="middle">長堀通 (東西向)</text>
+
+                <g transform="translate(143, 85) rotate(-90)">
+                  <rect x="-42" y="-8" width="84" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8" />
+                  <text x="0" y="3.5" text-anchor="middle">なにわ筋</text>
+                </g>
+
+                <g transform="translate(411, 80) rotate(-90)">
+                  <rect x="-44" y="-8" width="88" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8" />
+                  <text x="0" y="3.5" text-anchor="middle">四つ橋筋</text>
+                </g>
+
+                <g transform="translate(552, 80) rotate(-90)">
+                  <rect x="-42" y="-8" width="84" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8" />
+                  <text x="0" y="3.5" text-anchor="middle">御堂筋</text>
+                </g>
+
+                <g transform="translate(608, 105) rotate(-90)">
+                  <rect x="-56" y="-8" width="112" height="16" rx="4" fill="#EEF2FF" stroke="#6366F1" stroke-width="0.8" />
+                  <text x="0" y="3.5" text-anchor="middle" fill="#3730A3">心齋橋筋商店街</text>
+                </g>
+              </g>
+
+              <!-- 距離參考圓 -->
+              <g fill="none" stroke="#BE123C" stroke-opacity="0.3" stroke-dasharray="4 4">
+                <circle cx="320" cy="310" r="80" stroke-width="1.2" />
+                <circle cx="320" cy="310" r="190" stroke-width="1.2" />
+                <circle cx="320" cy="310" r="300" stroke-width="1.2" />
+              </g>
+              <g font-size="9" font-weight="800" fill="#BE123C" opacity="0.85">
+                <text x="320" y="226" text-anchor="middle">200m</text>
+                <text x="320" y="116" text-anchor="middle">500m</text>
+                <text x="320" y="16" text-anchor="middle">900m</text>
+              </g>
+
+              <!-- 地鐵站 -->
+              <g transform="translate(143, 420)">
+                <rect x="-36" y="-11" width="72" height="22" rx="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5" />
+                <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">🚇 西大橋站</text>
+              </g>
+              <g transform="translate(411, 420)">
+                <rect x="-36" y="-11" width="72" height="22" rx="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5" />
+                <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">🚇 四ツ橋站</text>
+              </g>
+              <g transform="translate(552, 420)">
+                <rect x="-36" y="-11" width="72" height="22" rx="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5" />
+                <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">🚇 心齋橋站</text>
+              </g>
+
+              <!-- 動態產生篩選後地點圖釘 -->
+              <g id="dynamicMapPins"></g>
+
+              <!-- 中心起點：MIMARU 大阪心齋橋 WEST (320, 310) -->
+              <g id="hotelCenterPin" class="map-pin-group" data-id="0">
+                <circle cx="320" cy="310" r="22" fill="#BE123C" fill-opacity="0.16" />
+                <circle class="pin-bg" cx="320" cy="310" r="13" fill="#BE123C" stroke="#FFFFFF" stroke-width="2.5" filter="url(#pinShadow)" />
+                <text x="320" y="314" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">★</text>
+                <rect x="248" y="274" width="144" height="20" rx="6" fill="#BE123C" stroke="#FFFFFF" stroke-width="1.2" />
+                <text x="320" y="287.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">MIMARU 心齋橋 WEST</text>
+              </g>
+            </g>
+
+            <!-- 指北針 -->
+            <g transform="translate(724, 34)">
+              <circle cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1" />
+              <polygon points="0,-11 3.5,0 0,-2 -3.5,0" fill="#BE123C" />
+              <polygon points="0,11 3.5,0 0,2 -3.5,0" fill="#94A3B8" />
+              <text x="0" y="-12" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0F172A">N</text>
+            </g>
+          </svg>
+
+          <div class="map-controls">
+            <button type="button" id="mapZoomIn" class="map-zoom-btn" aria-label="放大地圖">＋</button>
+            <button type="button" id="mapZoomOut" class="map-zoom-btn" aria-label="縮小地圖">－</button>
+            <button type="button" id="mapZoomReset" class="map-zoom-btn" style="font-size:11.5px;" aria-label="重置地圖視角">重置</button>
+          </div>
+        </div>
+        <div class="map-hint">👆 點擊地圖上任一編號圓點，下方立即自動捲動至該地點卡片</div>
+      </div>
+    </section>
+
+    <!-- 篩選結果統計列 -->
+    <div class="result-bar">
+      <span id="resultCountLabel">顯示全部 44 個地點（按距離由近至遠排序）</span>
+      <button type="button" id="resetFiltersBtn" class="btn-reset-filters">重設篩選</button>
+    </div>
+
+    <!-- 地點卡片清單容器 -->
+    <section id="listViewSection">
+      <div id="cardsContainer" class="cards-list"></div>
+    </section>
+
+    <!-- GitHub Pages 部署說明 -->
+    <footer class="footer-guide-card">
+      <h3>📲 GitHub Pages 線上版部署與更新說明</h3>
+      <p>1. 將本檔案儲存為全小寫 <strong><code>index.html</code></strong>，上傳至 GitHub 公開儲存庫（Public Repository）最外層並覆蓋舊檔。</p>
+      <p>2. 等待約 1 分鐘完成部署後，三人手機重新整理原有 <code>github.io</code> 網址即可看到最新交通建議與司機大字卡。</p>
+    </footer>
+  </main>
+
+  <!-- 全螢幕「🚕 給日本計程車司機看」大字卡彈窗 -->
+  <div id="taxiModal" class="taxi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="taxiModalDest">
+    <div class="taxi-modal-sheet">
+      <span class="taxi-modal-kicker">🚕 計程車司機提示卡（請直接出示給司機看）</span>
+      <p class="taxi-jp-greeting">運転手さんへ（請載我們到以下地點）：</p>
+      <div id="taxiModalAddress" class="taxi-jp-address">〒550-0013 大阪府大阪市西区新町1-24-1</div>
+      <div id="taxiModalDest" class="taxi-jp-dest">MIMARU大阪 心斎橋WEST</div>
+      <p class="taxi-jp-please">までお願いします。</p>
+      <div id="taxiModalNote" class="taxi-zh-note">備註：新町一丁目・近四つ橋駅2號出口</div>
+      <div class="taxi-modal-btns">
+        <button type="button" id="btnTaxiModalCopy" class="btn-taxi-action btn-taxi-copy">📋 複製日文地址</button>
+        <button type="button" id="btnTaxiModalClose" class="btn-taxi-action btn-taxi-close">✕ 關閉畫面</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部提示氣泡 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       3. 內建完整 44 個核實地點資料與互動邏輯
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const ORIGIN_LAT = 34.6761917;
+      const ORIGIN_LNG = 135.4958782;
+      const STORAGE_KEY = 'mimaru_osaka_favorites_2026_v3';
+
+      // 完整 44 個核實地點資料（含交通建議徽章、智慧導航模式及日文司機提示卡）
+      const PLACES = [
+        // ================= 1–3 分鐘內 (4) =================
+        {
+          id: 1,
+          name: '全家 FamilyMart 新町一丁目店',
+          jpDest: 'ファミリーマート 新町一丁目店',
+          category: '便利店',
+          sub: '24小時便利店',
+          distZone: '1–3 分鐘內',
+          walk: '步行 1 分鐘（約 18 米，飯店正隔壁）',
+          transitBadge: '🚶 步行 1分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (31)',
+          hours: '24 小時營業',
+          address: '〒550-0013 大阪府大阪市西区新町1-24-3',
+          lat: 34.6760607,
+          lng: 135.4958501,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: 'MIMARU大阪 心斎橋WEST 正隔壁',
+          notes: '出飯店門口即達，買鮮奶、飯糰、早餐麵包、宵夜、飲料或急用日用品最方便。'
+        },
+        {
+          id: 2,
+          name: 'Green',
+          jpDest: 'Green（グリーン）新町1-24-14',
+          category: '親子餐廳',
+          sub: '親子丼 / 炭烤雞肉',
+          distZone: '1–3 分鐘內',
+          walk: '步行 1 分鐘（約 56 米，同街區隔壁）',
+          transitBadge: '🚶 步行 1分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.5★ (514)',
+          hours: '11:30–14:00、17:00–23:00',
+          address: '〒550-0013 大阪府大阪市西区新町1-24-14 1F西側',
+          lat: 34.6762443,
+          lng: 135.4955251,
+          tags: ['latenight'],
+          taxiNote: '西区新町1-24-14 1樓西側',
+          notes: '現煮滑蛋親子丼為 2 人份量，適合 1 大 1 小分食；座位不多建議錯峰或訂位。'
+        },
+        {
+          id: 3,
+          name: 'Konishiya',
+          jpDest: 'Konishiya（コニシヤ）新町1-23-9',
+          category: '親子餐廳',
+          sub: '意式料理（意粉 / 烤肉）',
+          distZone: '1–3 分鐘內',
+          walk: '步行 1 分鐘（約 89 米，同街區轉角）',
+          transitBadge: '🚶 步行 1分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.4★ (189)',
+          hours: '18:00–22:00（逢週二休）',
+          address: '〒550-0013 大阪府大阪市西区新町1-23-9',
+          lat: 34.6764181,
+          lng: 135.4953093,
+          tags: ['latenight'],
+          taxiNote: '同街區轉角意式料理',
+          notes: '同街區轉角意式料理，意粉與甜品選擇多，環境安靜輕鬆。'
+        },
+        {
+          id: 4,
+          name: 'MAZE CAFE Atelier',
+          jpDest: 'MAZE CAFE Atelier（新町1-16-7）',
+          category: '親子餐廳',
+          sub: '精品咖啡 / 輕食早餐',
+          distZone: '1–3 分鐘內',
+          walk: '步行 3 分鐘（約 190 米，斜對面街口）',
+          transitBadge: '🚶 步行 3分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.8★ (89)',
+          hours: '08:00–16:00',
+          address: '〒550-0013 大阪府大阪市西区新町1-16-7',
+          lat: 34.6776358,
+          lng: 135.4955056,
+          tags: ['breakfast'],
+          taxiNote: '新町一丁目斜對面街口',
+          notes: '早上 8 時營業，店員英語流利友善，方便早晨落樓買早餐或外帶咖啡。'
+        },
+
+        // ================= 3–6 分鐘 (12) =================
+        {
+          id: 5,
+          name: 'AEON FOOD STYLE 四ツ橋店',
+          jpDest: 'イオンフードスタイル 四ツ橋店',
+          category: '超市',
+          sub: '24小時綜合超市',
+          distZone: '3–6 分鐘',
+          walk: '步行 2 分鐘（約 130 米，四ツ橋站 2 號出口旁）',
+          transitBadge: '🚶 步行 2分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.9★ (837)',
+          hours: '24 小時營業',
+          address: '〒550-0013 大阪府大阪市西区新町1-5-8',
+          lat: 34.6756037,
+          lng: 135.4963605,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '四ツ橋駅 2號出口旁 24小時超市',
+          notes: '四ツ橋站 2 號出口旁最近 24H 大型超市；1F 生鮮熟食便當麵包齊全，2F 零食雜貨。'
+        },
+        {
+          id: 6,
+          name: 'Sugi Drug スギ薬局 四ツ橋店',
+          jpDest: 'スギ薬局 四ツ橋店',
+          category: '藥店',
+          sub: '連鎖藥妝店',
+          distZone: '3–6 分鐘',
+          walk: '步行 2 分鐘（約 150 米，四ツ橋站旁）',
+          transitBadge: '🚶 步行 2分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.7★ (32)',
+          hours: '平日 08:00–22:00 / 週末 10:00–22:00',
+          address: '〒550-0013 大阪府大阪市西区新町1-4-24 大阪四ツ橋新町ビルディング 1F',
+          phone: '+81 6-4394-7825',
+          lat: 34.6761673,
+          lng: 135.4973147,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '四ツ橋駅旁スギ薬局 1樓',
+          notes: '距離最近藥妝店，買兒童退燒貼、綜合感冒藥、腸胃藥最順路。'
+        },
+        {
+          id: 7,
+          name: 'Ryoriya Shinmachiitchome',
+          jpDest: '料理屋 新町一丁目（新町1-20-6）',
+          category: '親子餐廳',
+          sub: '家常意粉 / 薄餅',
+          distZone: '3–6 分鐘',
+          walk: '步行 2 分鐘（約 86 米，同區內街）',
+          transitBadge: '🚶 步行 2分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.1★ (237)',
+          hours: '11:30–14:00、18:00–22:30（週日僅晚市）',
+          address: '〒550-0013 大阪府大阪市西区新町1-20-6 打上ビルⅡ 1F',
+          lat: 34.6767913,
+          lng: 135.4956987,
+          tags: ['latenight'],
+          taxiNote: '新町1-20-6 打上ビルⅡ 1樓',
+          notes: '家常意粉與薄餅價位約 ¥1,300–1,600，價格親民適合快速解決一餐。'
+        },
+        {
+          id: 8,
+          name: '7-Eleven 大阪新町 1 丁目店',
+          jpDest: 'セブン-イレブン 大阪新町１丁目店',
+          category: '便利店',
+          sub: '24小時便利店',
+          distZone: '3–6 分鐘',
+          walk: '步行 3 分鐘（約 180 米，飯店北側街口）',
+          transitBadge: '🚶 步行 3分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.9★ (24)',
+          hours: '24 小時營業',
+          address: '〒550-0013 大阪府大阪市西区新町1-19-18 四ツ橋吉田ビル',
+          lat: 34.6774116,
+          lng: 135.4956276,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '新町1-19-18 飯店北側街口',
+          notes: '飯店北側街口，方便買 7-11 限定甜點、炸雞及使用 7-Bank ATM 提領日圓。'
+        },
+        {
+          id: 9,
+          name: 'Lawson 新町一丁目店',
+          jpDest: 'ローソン 新町一丁目店',
+          category: '便利店',
+          sub: '24小時便利店',
+          distZone: '3–6 分鐘',
+          walk: '步行 3 分鐘（約 190 米，靠近四つ橋筋）',
+          transitBadge: '🚶 步行 3分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.7★ (28)',
+          hours: '24 小時營業',
+          address: '〒550-0013 大阪府大阪市西区新町1-8-1',
+          lat: 34.6770179,
+          lng: 135.4968376,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '四つ橋筋旁ローソン',
+          notes: '靠近四つ橋筋一側，往返四ツ橋站順路買炸雞君與 Uchi Café 甜點。'
+        },
+        {
+          id: 10,
+          name: 'Pizzeria da Tigre',
+          jpDest: 'ピッツェリア ダ ティグレ（新町1-18-13）',
+          category: '親子餐廳',
+          sub: '拿坡里薄餅（支援外帶）',
+          distZone: '3–6 分鐘',
+          walk: '步行 4 分鐘（約 270 米，同區內街）',
+          transitBadge: '🚶 步行 4分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.4★ (644)',
+          hours: '11:30–14:30、17:00–21:00（逢週一、二休）',
+          address: '〒550-0013 大阪府大阪市西区新町1-18-13',
+          lat: 34.6772752,
+          lng: 135.4942991,
+          tags: [],
+          taxiNote: '西区新町1-18-13',
+          notes: '現烤拿坡里薄餅餅皮香軟，小朋友接受度高；支援外帶回酒店客廳分食。'
+        },
+        {
+          id: 11,
+          name: '鳥貴族 四ツ橋店',
+          jpDest: '鳥貴族 四ツ橋店（北堀江1-7-12 2F）',
+          category: '親子餐廳',
+          sub: '平價串燒 / 釜飯',
+          distZone: '3–6 分鐘',
+          walk: '步行 4 分鐘（約 250 米，四橋站旁）',
+          transitBadge: '🚶 步行 4分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.6★ (214)',
+          hours: '平日 17:00–01:00 / 週末 16:00–01:00',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-7-12 2F',
+          lat: 34.6749448,
+          lng: 135.4965255,
+          tags: ['latenight'],
+          taxiNote: '四ツ橋駅旁 北堀江1-7-12 2樓',
+          notes: '均一價設中文平板點餐；有小童飲品放題，釜飯、免治雞肉棒及高麗菜適合小朋友，2F 設取號機。'
+        },
+        {
+          id: 12,
+          name: 'すき家 Sukiya 四橋站前店',
+          jpDest: 'すき家 四ツ橋駅前店（北堀江1-7-12 1F）',
+          category: '親子餐廳',
+          sub: '連鎖牛丼 / 咖哩飯 / 兒童餐',
+          distZone: '3–6 分鐘',
+          walk: '步行 4 分鐘（約 250 米，四橋站旁・鳥貴族同棟 1F）',
+          transitBadge: '🚶 步行 4分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.7★ (342)',
+          hours: '04:00–翌 03:00（03:00–04:00 清潔）',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-7-12 1F',
+          phone: '+81 120-498-007',
+          lat: 34.6749274,
+          lng: 135.4965457,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '四ツ橋駅旁 北堀江1-7-12 1樓',
+          notes: '鳥貴族同棟 1F，設英文平板點餐，除牛丼外有咖哩飯、鰻魚飯及兒童餐；22:00 後加收深夜服務費。'
+        },
+        {
+          id: 13,
+          name: 'Tsurumaru Udon Yotsubashi',
+          jpDest: 'つるまる饂飩 四ツ橋店（北堀江1-1-24）',
+          category: '親子餐廳',
+          sub: '日式自助烏冬 / 炸物',
+          distZone: '3–6 分鐘',
+          walk: '步行 5 分鐘（約 300 米，四橋站旁）',
+          transitBadge: '🚶 步行 5分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (294)',
+          hours: '平日 07:30–21:30 / 週末 10:00–21:30',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-1-24',
+          lat: 34.6741426,
+          lng: 135.4969530,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '四ツ橋駅旁 北堀江1-1-24',
+          notes: '自助烏冬出餐極快、湯頭清甜不辣，可自選天婦羅與飯糰；留意門牌為北堀江 1-1-24（勿與 1-20-15 分店混淆）。'
+        },
+        {
+          id: 14,
+          name: 'Craft Burger co. - Kitahorie',
+          jpDest: 'Craft Burger co. 北堀江店',
+          category: '親子餐廳',
+          sub: '美式手工漢堡 / 薯條',
+          distZone: '3–6 分鐘',
+          walk: '步行 5 分鐘（約 350 米，北堀江）',
+          transitBadge: '🚶 步行 5分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.6★ (1500+)',
+          hours: '11:00–22:30 全日營業',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-6-12',
+          lat: 34.6741453,
+          lng: 135.4963034,
+          tags: ['latenight'],
+          taxiNote: '西区北堀江1-6-12',
+          notes: '下午無午休時段隨時可用餐；美式手工牛肉漢堡配薯條深受小朋友喜愛。'
+        },
+        {
+          id: 15,
+          name: 'Minnashiawase Clinic みんなしあわせクリニック',
+          jpDest: 'みんなしあわせクリニック（新町1-33-1 2F）',
+          category: '綜合診所',
+          sub: '社區一般內科 / 呼吸內科',
+          distZone: '3–6 分鐘',
+          walk: '步行 5 分鐘（約 350 米，同區北側）',
+          transitBadge: '🚶 步行 5分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.1★ (45)',
+          hours: '週一二四五 09:00–12:00, 14:00–20:00 / 週六 09:00–12:00（週三日休）',
+          address: '〒550-0013 大阪府大阪市西区新町1-33-1 ワンシンマチ 2F',
+          phone: '+81 6-6533-0385',
+          lat: 34.6780154,
+          lng: 135.4940771,
+          tags: [],
+          taxiNote: '西区新町1-33-1 ワンシンマチ 2樓',
+          notes: '距離最近社區內科／呼吸內科診所，日文為主建議搭配翻譯軟體。'
+        },
+        {
+          id: 16,
+          name: 'maZe nishihorie',
+          jpDest: 'maZe nishihorie（北堀江1-11-5）',
+          category: '親子餐廳',
+          sub: '西式早午餐 / 咖啡',
+          distZone: '3–6 分鐘',
+          walk: '步行 5 分鐘（約 400 米，北堀江）',
+          transitBadge: '🚶 步行 5分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.8★ (1500+)',
+          hours: '07:00–15:00',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-11-5',
+          lat: 34.6734358,
+          lng: 135.4955543,
+          tags: ['breakfast'],
+          taxiNote: '西区北堀江1-11-5',
+          notes: '早上 09:30 後較常排隊建議趁早；班尼迪克蛋、法式吐司及牛角包三文治口碑極佳。'
+        },
+
+        // ================= 7–12 分鐘 (14) =================
+        {
+          id: 17,
+          name: 'Life 西大橋店 (ライフ 西大橋店)',
+          jpDest: 'ライフ 西大橋店（新町2-9-17）',
+          category: '超市',
+          sub: '社區型大型超市',
+          distZone: '7–12 分鐘',
+          walk: '步行 6–7 分鐘（約 400 米，西大橋站附近）',
+          transitBadge: '🚶 步行 6–7分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (1000+)',
+          hours: '09:30–00:00',
+          address: '〒550-0013 大阪府大阪市西区新町2-9-17',
+          lat: 34.6764184,
+          lng: 135.4919581,
+          tags: ['latenight'],
+          taxiNote: '西大橋駅近く ライフ西大橋店',
+          notes: '郵遞區號已核對為 〒550-0013；生鮮肉類、海鮮刺身、蔬果及日本零食豐富，適合公寓自煮採購。'
+        },
+        {
+          id: 18,
+          name: 'international clinic osaka shinsaibashi',
+          jpDest: 'international clinic osaka shinsaibashi（ＳＵＲＥ西心斎橋 4F）',
+          category: '英文醫療',
+          sub: '英文及多語言旅客醫療中心（成人 / 兒童）',
+          distZone: '7–12 分鐘',
+          walk: '步行 7 分鐘（約 450 米，西心齋橋）',
+          transitBadge: '🚶 步行 7分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.9★ (320)',
+          hours: '每日 09:00–13:00、14:00–18:00（全年無休）',
+          address: '〒542-0086 大阪府大阪市中央区西心斎橋1-13-25 ＳＵＲＥ西心斎橋 4F',
+          phone: '+81 6-6484-6392',
+          lat: 34.6748347,
+          lng: 135.4992871,
+          tags: [],
+          taxiNote: '西心斎橋1-13-25 SURE西心斎橋 4樓',
+          notes: '最近英文醫療中心，備 85 種語言翻譯機，可開立旅遊保險英文診斷書並支援飯店往診（自費約 ¥80,000）。'
+        },
+        {
+          id: 19,
+          name: '松屋 四橋店',
+          jpDest: '松屋 四ツ橋店（北堀江1-2-14）',
+          category: '親子餐廳',
+          sub: '24小時牛丼 / 鐵板燒肉定食',
+          distZone: '7–12 分鐘',
+          walk: '步行 8 分鐘（約 500 米，四つ橋筋西側北堀江入口）',
+          transitBadge: '🚶 步行 8分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.7★ (415)',
+          hours: '24 小時全年無休',
+          address: '〒550-0014 大阪府大阪市西区北堀江1-2-14',
+          phone: '+81 80-5928-1065',
+          lat: 34.6726010,
+          lng: 135.4968330,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '四つ橋筋沿い 北堀江1-2-14 松屋',
+          notes: '食券機點餐支援交通卡，內用點牛丼或鐵板燒肉定食均免費附送味噌湯，早餐與宵夜均方便。'
+        },
+        {
+          id: 20,
+          name: 'MAZE CAFE LAB',
+          jpDest: 'MAZE CAFE LAB（南堀江1-14-7）',
+          category: '親子餐廳',
+          sub: '早午餐 / 精品咖啡',
+          distZone: '7–12 分鐘',
+          walk: '步行 9 分鐘（約 650 米，南堀江）',
+          transitBadge: '🚶 步行 9分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.9★ (231)',
+          hours: '08:00–16:00',
+          address: '〒550-0015 大阪府大阪市西区南堀江1-14-7 エクセル心斎橋西 101',
+          lat: 34.6715200,
+          lng: 135.4952548,
+          tags: ['breakfast'],
+          taxiNote: '南堀江1-14-7 エクセル心斎橋西 101',
+          notes: '南堀江分店，若北堀江 maZe 排隊人潮較多，可跨過長堀通至此店用早餐。'
+        },
+        {
+          id: 21,
+          name: '長堀水晶地下商店 (クリスタ長堀)',
+          jpDest: 'クリスタ長堀（地下街）',
+          category: '商場／商店街',
+          sub: '全天候地下街商場（直通四ツ橋站）',
+          distZone: '7–12 分鐘',
+          walk: '入口步行 2 分 / 中心 9 分（約 700 米）',
+          transitBadge: '🚶 地下街 2–9分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.9★ (1800+)',
+          hours: '購物 11:00–21:00（週日至 20:30）/ 餐飲 11:00–22:00',
+          address: '〒542-0081 大阪府大阪市中央区南船場4丁目長堀地下街8号',
+          lat: 34.6750743,
+          lng: 135.5019947,
+          tags: ['latenight'],
+          taxiNote: '長堀通・クリスタ長堀入口付近',
+          notes: '四ツ橋站直接連通！下雨或寒冷可全程行地下街往心齋橋，設 MUJI com、3COINS、Seria 百圓店及 2 處授乳室。'
+        },
+        {
+          id: 22,
+          name: '心齋橋 BIG STEP',
+          jpDest: '心斎橋BIGSTEP（西心斎橋1-6-14）',
+          category: '商場／商店街',
+          sub: '西心齋橋潮流與扭蛋娛樂商場',
+          distZone: '7–12 分鐘',
+          walk: '步行 9 分鐘（約 650 米，西心齋橋美國村）',
+          transitBadge: '🚶 步行 9分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.0★ (2400+)',
+          hours: '商店 11:00–20:00 / 餐飲娛樂 11:00–23:00',
+          address: '〒542-0086 大阪府大阪市中央区西心斎橋1-6-14',
+          lat: 34.6724243,
+          lng: 135.4987968,
+          tags: ['latenight'],
+          taxiNote: 'アメリカ村 心斎橋BIGSTEP',
+          notes: '西心齋橋美國村地標，B1 設有集結超過 1,000 台機台的扭蛋專門店、潮流服飾與街機廳。'
+        },
+        {
+          id: 23,
+          name: 'Kohaku Clinic Shinsaibashi 琥珀診所心齋橋',
+          jpDest: '琥珀クリニック心斎橋（南船場3-8-8 4F）',
+          category: '英文醫療',
+          sub: '英／國／粵語綜合內科及漢方診所',
+          distZone: '7–12 分鐘',
+          walk: '步行 10 分鐘（約 650 米，南船場）',
+          transitBadge: '🚶 步行 10分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.8★ (115)',
+          hours: '週一至五 09:30–12:30, 15:15–18:30（週六日休）',
+          address: '〒542-0081 大阪府大阪市中央区南船場3-8-8 14ACN心斎橋Garden 4F',
+          phone: '+81 6-4256-4122',
+          lat: 34.6776515,
+          lng: 135.5015996,
+          tags: [],
+          taxiNote: '南船場3-8-8 14ACN心斎橋Garden 4樓',
+          notes: '院長及護理人員能以英文、國語及粵語直接問診，可處理急性不適及開立旅平險文件，建議先預約。'
+        },
+        {
+          id: 24,
+          name: 'Osakashinsaibashikokyukinaika Naika Clinic',
+          jpDest: '大阪心斎橋呼吸器内科・内科クリニック（南船場3-12-3 5F）',
+          category: '綜合診所',
+          sub: '一般內科 / 呼吸器內科',
+          distZone: '7–12 分鐘',
+          walk: '步行 10 分鐘（約 650 米，南船場）',
+          transitBadge: '🚶 步行 10分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.0★ (38)',
+          hours: '週一、四至六 10:00–13:00, 15:30–19:00（週二三日休）',
+          address: '〒542-0081 大阪府大阪市中央区南船場3-12-3 心斎橋セントビル 5F',
+          lat: 34.6757120,
+          lng: 135.5012533,
+          tags: [],
+          taxiNote: '南船場3-12-3 心斎橋セントビル 5樓',
+          notes: '心齋橋商圈旁之呼吸器與一般內科專科診所（日文為主）。'
+        },
+        {
+          id: 25,
+          name: '心齋橋 PARCO',
+          jpDest: '心斎橋PARCO（御堂筋・長堀通交差点）',
+          category: '商場／商店街',
+          sub: '複合百貨・動漫專層・大型 MUJI',
+          distZone: '7–12 分鐘',
+          walk: '步行 10 分鐘（約 650 米，御堂筋與長堀通交界）',
+          transitBadge: '🚶 步行 10分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.2★ (6500+)',
+          hours: '商店 10:00–20:00 / 13F餐廳 11:00–22:00 / B2食堂 11:00–23:00',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋1-8-3',
+          lat: 34.6738473,
+          lng: 135.5009574,
+          tags: ['latenight'],
+          taxiNote: '御堂筋沿い 心斎橋PARCO',
+          notes: '6F 動漫專層（吉卜力橡子共和國、Chiikawa、哥斯拉、CAPCOM、LEGO）、7F 全層無印良品；5F 及 9F 設授乳室。'
+        },
+        {
+          id: 26,
+          name: '心齋橋 かつ喜 PARCO 13F',
+          jpDest: '心斎橋 かつ喜（心斎橋パルコ 13F）',
+          category: '親子餐廳',
+          sub: '日式炸豬排定食',
+          distZone: '7–12 分鐘',
+          walk: '步行 10–11 分鐘（約 850 米，心齋橋 PARCO 13F）',
+          transitBadge: '🚶 步行 10–11分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.7★ (507)',
+          hours: '11:00–16:00、17:00–22:00',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋1-8-3 心斎橋パルコ 13F',
+          lat: 34.6738473,
+          lng: 135.5009574,
+          tags: ['latenight'],
+          taxiNote: '心斎橋PARCO 13樓',
+          notes: '位於 PARCO 13 樓，環境寬敞整潔且洗手間方便；日式炸豬排定食白飯、味噌湯及高麗菜絲免費續加。'
+        },
+        {
+          id: 27,
+          name: '大丸心齋橋店 (Daimaru Shinsaibashi)',
+          jpDest: '大丸 心斎橋店（心斎橋筋1-7-1）',
+          category: '商場／商店街',
+          sub: '綜合百貨・寶可夢中心・免稅櫃檯',
+          distZone: '7–12 分鐘',
+          walk: '步行 11 分鐘（約 700 米，緊鄰 PARCO 並相通）',
+          transitBadge: '🚶 步行 11分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.2★ (8900+)',
+          hours: '商店 10:00–20:00 / 10F餐廳及B2美食 11:00–22:00',
+          address: '〒542-8501 大阪府大阪市中央区心斎橋筋1-7-1',
+          lat: 34.6732406,
+          lng: 135.5009613,
+          tags: ['latenight'],
+          taxiNote: '御堂筋沿い 大丸心斎橋店',
+          notes: '本館 9F 設寶可夢中心（Pokémon Center Osaka DX）及 JUMP SHOP；南館 4F 設退稅櫃檯（至 20:00），5F 設免費休憩區與置物櫃。'
+        },
+        {
+          id: 28,
+          name: '烧肉 Kurumi 心斎橋本店',
+          jpDest: '焼肉 くるみ 心斎橋本店（心斎橋NSDビル B1F）',
+          category: '親子餐廳',
+          sub: '日本和牛 / 神戶牛燒肉',
+          distZone: '7–12 分鐘',
+          walk: '步行 11–12 分鐘（約 800 米，心齋橋筋）',
+          transitBadge: '🚶 步行 11–12分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.9★ (5400+)',
+          hours: '11:30–01:00',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋1-3-15 心斎橋NSDビル B1F',
+          lat: 34.6736183,
+          lng: 135.5014848,
+          tags: ['latenight'],
+          taxiNote: '心斎橋筋1-3-15 心斎橋NSDビル 地下1樓',
+          notes: '排煙系統良好不易留油煙味；設繁體中文餐牌，日本和牛／神戶牛燒肉配大碗白飯適合與小朋友分食。'
+        },
+        {
+          id: 29,
+          name: 'Farm Cafe mothers HORIE',
+          jpDest: 'Farm Cafe mothers HORIE（北堀江2-17-7）',
+          category: '親子餐廳',
+          sub: '西式親子餐廳（意粉 / 沙律吧）',
+          distZone: '7–12 分鐘',
+          walk: '步行 12 分鐘（約 850 米，北堀江 2 丁目）',
+          transitBadge: '🚶 步行 12分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.3★ (585)',
+          hours: '09:00–16:00',
+          address: '〒550-0014 大阪府大阪市西区北堀江2-17-7',
+          lat: 34.6728340,
+          lng: 135.4909998,
+          tags: ['breakfast'],
+          taxiNote: '西区北堀江2-17-7',
+          notes: '北堀江 2 丁目西式親子餐廳，空間寬敞氣氛輕鬆，設新鮮蔬菜沙律吧，對帶小朋友家庭十分友善。'
+        },
+        {
+          id: 30,
+          name: 'みやびファミリークリニック心斎橋',
+          jpDest: 'みやびファミリークリニック心斎橋（南船場3-2-29 2F）',
+          category: '綜合診所',
+          sub: '家庭醫學科 / 小兒科（含週末門診）',
+          distZone: '7–12 分鐘',
+          walk: '步行 12 分鐘（約 800 米，心齋橋站旁）',
+          transitBadge: '🚶 步行 12分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (52)',
+          hours: '週二至四 19:00–22:00 / 週六 13:00–18:00 / 週日 10:00–18:00（週一五休）',
+          address: '〒542-0081 大阪府大阪市中央区南船場3-2-29 心斎橋MIDOビル 2F',
+          lat: 34.6775118,
+          lng: 135.5030534,
+          tags: [],
+          taxiNote: '南船場3-2-29 心斎橋MIDOビル 2樓',
+          notes: '設家庭醫學科與小兒科門診，適合週末白天帶小朋友就醫（日文為主）。'
+        },
+
+        // ================= 12 分鐘以上 / 地鐵 (14) =================
+        {
+          id: 31,
+          name: '明治軒 (Meijiken)',
+          jpDest: '明治軒（心斎橋筋1-5-32）',
+          category: '親子餐廳',
+          sub: '老字號和風洋食',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 13–14 分鐘（約 950 米，心齋橋筋）',
+          transitBadge: '🚶 步行 13–14分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.2★ (2500+)',
+          hours: '11:00–15:00、17:00–20:00（週一僅午市、週三休｜只收現金）',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋1-5-32',
+          lat: 34.6726613,
+          lng: 135.5022323,
+          tags: [],
+          taxiNote: '心斎橋筋1-5-32 明治軒',
+          notes: '心齋橋筋老字號和風洋食，備繁體中文餐牌，招牌蛋包飯配炸蝦、炸雞排及玉米濃湯深受小朋友喜愛（只收現金）。'
+        },
+        {
+          id: 32,
+          name: '心齋橋筋商店街',
+          jpDest: '心斎橋筋商店街（大丸心斎橋店東側）',
+          category: '商場／商店街',
+          sub: '全天候有頂棚步行街商圈',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '入口步行 10 分 / 中段 14 分（約 950 米）',
+          transitBadge: '🚶 步行 10–14分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '4.3★ (12000+)',
+          hours: '店鋪 10:00–21:00 / 藥妝店多至 22:30–23:00',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋',
+          lat: 34.6720029,
+          lng: 135.5013568,
+          tags: ['latenight'],
+          taxiNote: '長堀通・心斎橋筋商店街入口付近',
+          notes: '全天候有頂棚步行街！匯集 5 層樓大型 UNIQLO、GU、Sanrio 專賣店、松本清與大國藥妝。'
+        },
+        {
+          id: 33,
+          name: 'Royal Host 阿彌陀池店',
+          jpDest: 'ロイヤルホスト 阿弥陀池店（北堀江3-11-24）',
+          category: '親子餐廳',
+          sub: '連鎖西式家庭餐廳',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 14 分鐘（約 1 公里｜搭地鐵總耗時同為 14 分）',
+          transitBadge: '🚶 步行 14分（不建議轉地鐵）',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (1200+)',
+          hours: '08:00–23:00',
+          address: '〒550-0014 大阪府大阪市西区北堀江3-11-24',
+          lat: 34.6742986,
+          lng: 135.4874853,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '長堀通沿い 西長堀駅近く ロイヤルホスト',
+          notes: '實測步行與搭地鐵同為 14 分鐘，建議直接沿長堀通步行；寬敞卡座、專屬兒童餐與飲料吧。'
+        },
+        {
+          id: 34,
+          name: '花丸烏冬＆吉野家 心齋橋店',
+          jpDest: '吉野家・はなまるうどん 心斎橋店（心斎橋筋2-8-7）',
+          category: '親子餐廳',
+          sub: '讚岐自助烏冬 / 吉野家牛丼雙品牌店',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 15 分鐘（約 1 公里，心齋橋筋商店街 GU 對面）',
+          transitBadge: '🚶 逛街順路步行 15分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.9★ (380)',
+          hours: '09:30–22:30',
+          address: '〒542-0085 大阪府大阪市中央区心斎橋筋2-8-7',
+          phone: '+81 6-6214-7870',
+          lat: 34.6713067,
+          lng: 135.5012881,
+          tags: ['latenight'],
+          taxiNote: '心斎橋筋2-8-7（GU心斎橋店向かい）',
+          notes: '心齋橋筋商店街 GU 對面雙品牌店！大人點牛丼、小朋友同桌點讚岐烏冬與天婦羅，無需分開排隊。'
+        },
+        {
+          id: 35,
+          name: 'Central Emergency Clinic 大阪市中央急病診療所',
+          jpDest: '大阪市中央急病診療所（西長堀駅 4-A 出口すぐ）',
+          category: '夜間急診',
+          sub: '官方夜間及假日急診（內科／小兒科／眼科／耳鼻喉科）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '計程車約 4 分鐘（地鐵長堀鶴見綠地線約 12 分／步行 15 分）',
+          transitBadge: '🚕 深夜建議的士 4分（地鐵12分）',
+          transitType: 'taxi',
+          navMode: 'transit',
+          rating: '3.5★ (95)',
+          hours: '【內/小兒】平日22:00–05:30, 週六15:00–05:30, 日假17:00–05:30【眼/耳鼻喉】平日22:00–00:30, 週六15:00–21:30, 日假10:00–21:30',
+          address: '〒550-0013 大阪府大阪市西区新町4-10-13',
+          phone: '+81 6-6534-0321',
+          lat: 34.6763230,
+          lng: 135.4849840,
+          tags: ['24h', 'latenight'],
+          taxiNote: '緊急夜間診療所（西長堀駅 4-A 出口隣）',
+          notes: '官方通宵急診！深夜地鐵班次疏，建議直接由酒店門口搭的士約 4 分鐘直達；備翻譯軟體並可直接開藥。'
+        },
+        {
+          id: 36,
+          name: 'Welcia ウエルシア大阪新町店',
+          jpDest: 'ウエルシア大阪新町店（中央急病診療所隣）',
+          category: '藥店',
+          sub: '深夜營業連鎖藥妝店',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '計程車約 4 分鐘（地鐵約 13 分／步行 16 分，緊鄰中央急病診療所）',
+          transitBadge: '🚕 晚間可搭的士 4分（步行16分）',
+          transitType: 'taxi',
+          navMode: 'transit',
+          rating: '3.8★ (41)',
+          hours: '每日 08:00–22:45',
+          address: '〒550-0013 大阪府大阪市西区新町4-10-21 101',
+          phone: '+81 6-6535-8131',
+          lat: 34.6760690,
+          lng: 135.4846992,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '大阪市中央急病診療所のすぐ隣',
+          notes: '西區新町周邊最晚打烊專業藥妝店，緊鄰中央急病診療所；搭地鐵僅快 3 分鐘，趕時間建議直接搭的士。'
+        },
+        {
+          id: 37,
+          name: '永旺夢樂城 大阪巨蛋城 AEON MALL',
+          jpDest: 'イオンモール大阪ドームシティ（千代崎3-13-1）',
+          category: '商場／商店街',
+          sub: '大型社區購物中心（地鐵 2 站直達）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '地鐵長堀鶴見綠地線 2 站約 15 分鐘（西大橋站→ドーム前千代崎站）',
+          transitBadge: '🚇 建議搭地鐵 2站（約15分）',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '4.0★ (7200+)',
+          hours: 'AEON超市 08:00–23:00 / 專門店及美食廣場 10:00–21:00',
+          address: '〒550-0023 大阪府大阪市西区千代崎3-13-1',
+          lat: 34.6702691,
+          lng: 135.4779170,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '京セラドーム隣 イオンモール大阪ドームシティ',
+          notes: '走道寬敞適合推嬰兒車與大型採購！1F 大型生鮮超市、2–3F 童裝雜貨與授乳室、4F 美食廣場。'
+        },
+        {
+          id: 38,
+          name: '心斎橋国際诊所',
+          jpDest: '心斎橋国際クリニック（島之内1-15-10 7F）',
+          category: '英文醫療',
+          sub: '英／中文一般內科及旅客門診',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '地鐵長堀鶴見綠地線約 12 分鐘（至長堀橋站｜比步行 20 分省 8 分）',
+          transitBadge: '🚇 建議搭地鐵 12分（省8分）',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '4.6★ (84)',
+          hours: '週一、週三至六 09:30–13:00, 14:30–18:00（週二日休）',
+          address: '〒542-0082 大阪府大阪市中央区島之内1-15-10 日宝エコービル 7F',
+          phone: '+81 6-6732-8296',
+          lat: 34.6736358,
+          lng: 135.5079913,
+          tags: [],
+          taxiNote: '長堀橋駅近く 島之内1-15-10 日宝エコービル 7樓',
+          notes: '搭長堀鶴見綠地線至長堀橋站可省約 8 分鐘！提供英／中文醫療諮詢與一般內科、發燒診療及保險文件。'
+        },
+        {
+          id: 39,
+          name: '唐吉诃德 道頓堀店',
+          jpDest: 'ドン・キホーテ 道頓堀店（宗右衛門町7-13）',
+          category: '藥店',
+          sub: '24小時綜合賣場（2F 醫藥品專區）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 20 分鐘（1.3 公里｜搭地鐵出站後仍需走 12 分，建議逛街順路）',
+          transitBadge: '🚶 逛街順路（搭地鐵僅快3分）',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.8★ (11200+)',
+          hours: '24 小時全年無休',
+          address: '〒542-0084 大阪府大阪市中央区宗右衛門町7-13',
+          phone: '+81 570-026-511',
+          lat: 34.6692979,
+          lng: 135.5026443,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '道頓堀川沿い ドン・キホーテ道頓堀店',
+          notes: '出地鐵仍需走 12 分鐘，建議逛道頓堀時順路前往；2F 醫藥品專區深夜僅售第 2、3 類一般成藥，第 1 類藥需藥劑師值班時段且無法領處方藥。'
+        },
+        {
+          id: 40,
+          name: 'Royal Host 桜川店',
+          jpDest: 'ロイヤルホスト 桜川店（桜川2-3-25）',
+          category: '親子餐廳',
+          sub: '連鎖西式家庭餐廳（阪神桜川站旁）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 21 分鐘（1.5 公里｜適合 USJ 回程搭阪神電鐵順路下車）',
+          transitBadge: '🚇 適合 USJ 回程順路下車',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '3.9★ (1600+)',
+          hours: '08:00–23:30',
+          address: '〒556-0022 大阪府大阪市浪速区桜川2-3-25',
+          lat: 34.6681131,
+          lng: 135.4885128,
+          tags: ['breakfast', 'latenight'],
+          taxiNote: '阪神桜川駅出口すぐ ロイヤルホスト桜川店',
+          notes: '從酒店搭地鐵需轉 2 條線且耗時 15 分，不建議專程搭地鐵；最適合去完 USJ 環球影城搭阪神電鐵回程時在桜川站出口順路食晚餐。'
+        },
+        {
+          id: 41,
+          name: 'Dr.coming International Clinic Namba station',
+          jpDest: 'Dr.coming International Clinic なんば（Osaka Metro なんばビル 4F）',
+          category: '英文醫療',
+          sub: '全年無休多語言旅客診所',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '地鐵四つ橋線 1 站約 10 分鐘（步行 22 分鐘，搭地鐵省一半時間）',
+          transitBadge: '🚇 強烈建議搭地鐵 10分（省一半時間）',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '4.9★ (410)',
+          hours: '每日 09:00–13:00, 14:00–18:00（全年無休）',
+          address: '〒556-0011 大阪府大阪市浪速区難波中1-6-8 Osaka Metro なんばビル 4F',
+          lat: 34.6646718,
+          lng: 135.4992678,
+          tags: [],
+          taxiNote: 'Osaka Metro なんばビル 4樓',
+          notes: '四ツ橋站搭 1 站至難波站出口大樓即達，比步行省 12 分鐘！全年無休備即時翻譯機，適合假日突發感冒發燒就醫。'
+        },
+        {
+          id: 42,
+          name: '吉野家 御堂筋難波店',
+          jpDest: '吉野家 御堂筋難波店（道頓堀2-1-1）',
+          category: '親子餐廳',
+          sub: '24小時牛丼連鎖店（難波道頓堀入口旁）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '地鐵四つ橋線 1 站至難波站（步行約 20 分鐘，難波逛街順路）',
+          transitBadge: '🚇 難波／道頓堀逛街順路',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '3.7★ (620)',
+          hours: '24 小時全年無休',
+          address: '〒542-0071 大阪府大阪市中央区道頓堀2-1-1',
+          lat: 34.6685820,
+          lng: 135.5003910,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '御堂筋・道頓堀入口そば 吉野家',
+          notes: '難波道頓堀入口旁 24 小時吉野家，L 型吧檯配平板點餐，在難波逛街時隨時可吃。'
+        },
+        {
+          id: 43,
+          name: '吉野家 東心齋橋店',
+          jpDest: '吉野家 東心斎橋店（東心斎橋1-10-5）',
+          category: '親子餐廳',
+          sub: '24小時牛丼連鎖店（長堀通沿線）',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '步行 14 分鐘（約 950 米，長堀通沿線）',
+          transitBadge: '🚶 沿長堀通步行 14分',
+          transitType: 'walk',
+          navMode: 'walking',
+          rating: '3.6★ (310)',
+          hours: '24 小時全年無休',
+          address: '〒542-0083 大阪府大阪市中央区東心斎橋1-10-5',
+          lat: 34.6748359,
+          lng: 135.5049580,
+          tags: ['24h', 'breakfast', 'latenight'],
+          taxiNote: '長堀通沿い 東心斎橋1-10-5 吉野家',
+          notes: '距離酒店直線最近的 24 小時獨立吉野家分店，平板點餐叫號取餐，深夜買外帶回酒店方便。'
+        },
+        {
+          id: 44,
+          name: 'KN Namba International Clinic',
+          jpDest: 'KN Namba International Clinic（難波中3-7-2 101）',
+          category: '英文醫療',
+          sub: '中／英雙語翻譯成人及兒童急症診所',
+          distZone: '12 分鐘以上 / 地鐵',
+          walk: '地鐵四つ橋線 1 站至難波站再步行 11 分（全程約 16 分／純步行 28 分）',
+          transitBadge: '🚇 建議搭地鐵至難波站再步行11分',
+          transitType: 'subway',
+          navMode: 'transit',
+          rating: '4.8★ (290)',
+          hours: '週一二四五 09:00–20:15 / 週六 09:00–16:15（週三日休）',
+          address: '〒556-0011 大阪府大阪市浪速区難波中3-7-2 西村ビル 101',
+          lat: 34.6614677,
+          lng: 135.4985615,
+          tags: [],
+          taxiNote: '浪速区難波中3-7-2 西村ビル 101',
+          notes: '受理成人與兒童急症診療，現場配有中文及英文翻譯人員協助溝通，診所旁即有調劑藥局。'
+        }
+      ];
+
+      // 類別標籤配色與圖釘顏色對照
+      const CAT_CONFIG = {
+        '商場／商店街': { badgeClass: 'badge-mall', borderClass: 'border-mall', pinColor: '#4F46E5', icon: '🛍️' },
+        '親子餐廳': { badgeClass: 'badge-food', borderClass: 'border-food', pinColor: '#F59E0B', icon: '🍜' },
+        '便利店': { badgeClass: 'badge-cvs', borderClass: 'border-cvs', pinColor: '#10B981', icon: '🏪' },
+        '超市': { badgeClass: 'badge-super', borderClass: 'border-super', pinColor: '#06B6D4', icon: '🛒' },
+        '英文醫療': { badgeClass: 'badge-engmed', borderClass: 'border-engmed', pinColor: '#2563EB', icon: '🏥' },
+        '綜合診所': { badgeClass: 'badge-clinic', borderClass: 'border-clinic', pinColor: '#7C3AED', icon: '🩺' },
+        '夜間急診': { badgeClass: 'badge-er', borderClass: 'border-er', pinColor: '#DC2626', icon: '🚨' },
+        '藥店': { badgeClass: 'badge-pharm', borderClass: 'border-pharm', pinColor: '#DB2777', icon: '💊' }
+      };
+
+      function loadFavorites() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? new Set(parsed.map(Number)) : new Set();
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveFavorites(favSet) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(favSet)));
+        } catch (e) {}
+      }
+
+      const state = {
+        mapOpen: false,
+        category: 'ALL',
+        zone: 'ALL',
+        scene: 'ALL',
+        query: '',
+        selectedMapId: null,
+        mapScale: 1,
+        favorites: loadFavorites(),
+        currentTaxiText: ''
+      };
+
+      function buildGoogleMapUrl(p) {
+        const travelmode = p.navMode === 'transit' ? 'transit' : 'walking';
+        return `https://www.google.com/maps/dir/?api=1&origin=${ORIGIN_LAT},${ORIGIN_LNG}&destination=${p.lat},${p.lng}&travelmode=${travelmode}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackTextareaCopy(text, successMsg));
+        } else {
+          fallbackTextareaCopy(text, successMsg);
+        }
+      }
+
+      function fallbackTextareaCopy(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        showToast(ok ? successMsg : '複製失敗，請長按手動複製');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 開啟「🚕 給日本計程車司機看」大字卡彈窗
+      function openTaxiModal(address, jpDest, zhNote) {
+        document.getElementById('taxiModalAddress').textContent = address;
+        document.getElementById('taxiModalDest').textContent = jpDest;
+        document.getElementById('taxiModalNote').textContent = `備註：${zhNote}`;
+        state.currentTaxiText = `運転手さんへ：${address} ${jpDest} までお願いします。`;
+        document.getElementById('taxiModal').classList.add('open');
+      }
+
+      function closeTaxiModal() {
+        document.getElementById('taxiModal').classList.remove('open');
+      }
+
+      // 動態計算各分類數量
+      function updateCategoryCounts() {
+        const allBadge = document.getElementById('cnt-ALL');
+        if (allBadge) allBadge.textContent = String(PLACES.length);
+
+        const favBadge = document.getElementById('cnt-FAV');
+        if (favBadge) favBadge.textContent = String(state.favorites.size);
+
+        const counts = {};
+        PLACES.forEach((p) => {
+          counts[p.category] = (counts[p.category] || 0) + 1;
+        });
+
+        Object.keys(CAT_CONFIG).forEach((cat) => {
+          const el = document.getElementById(`cnt-${cat}`);
+          if (el) el.textContent = String(counts[cat] || 0);
+        });
+      }
+
+      // 多維度篩選邏輯
+      function getFilteredPlaces() {
+        const q = state.query.trim().toLowerCase();
+        return PLACES.filter((p) => {
+          if (state.category === 'FAV') {
+            if (!state.favorites.has(p.id)) return false;
+          } else if (state.category !== 'ALL' && p.category !== state.category) {
+            return false;
+          }
+
+          if (state.zone !== 'ALL' && p.distZone !== state.zone) {
+            return false;
+          }
+
+          if (state.scene !== 'ALL') {
+            if (state.scene === 'SUBWAY' && p.transitType !== 'subway') return false;
+            if (state.scene === 'TAXI' && p.transitType !== 'taxi') return false;
+          }
+
+          if (q) {
+            const haystack = [
+              p.name,
+              p.jpDest,
+              p.category,
+              p.sub,
+              p.distZone,
+              p.walk,
+              p.transitBadge,
+              p.hours,
+              p.notes,
+              p.address,
+              p.tags ? p.tags.join(' ') : ''
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      // 產生單張地點卡片 HTML（精簡雙按鈕導航列與給司機看大字卡）
+      function renderCardHtml(p) {
+        const cfg = CAT_CONFIG[p.category] || { badgeClass: 'badge-food', borderClass: 'border-food', icon: '📍' };
+        const gmapUrl = buildGoogleMapUrl(p);
+        const isHighlighted = state.selectedMapId === p.id ? ' highlight-card' : '';
+        const isSaved = state.favorites.has(p.id);
+        const isTransit = p.navMode === 'transit';
+        const telHref = p.phone ? p.phone.replace(/\s+/g, '') : '';
+        const numStr = String(p.id).padStart(2, '0');
+
+        let trBadgeClass = 'badge-tr-walk';
+        if (p.transitType === 'subway') trBadgeClass = 'badge-tr-subway';
+        if (p.transitType === 'taxi') trBadgeClass = 'badge-tr-taxi';
+
+        const gmapBtnClass = isTransit ? 'btn-gmap-transit' : 'btn-gmap-walk';
+        const gmapBtnLabel = isTransit ? '🚇 Google 大眾運輸' : '🗺️ Google 步行路線';
+
+        const phoneButtonHtml = p.phone
+          ? `<div class="phone-action-row">
+               <a href="tel:${escapeHtml(telHref)}" class="btn-call-phone">
+                 📞 撥打電話：${escapeHtml(p.phone)}
+               </a>
+             </div>`
+          : '';
+
+        return `
+          <article id="place-card-${p.id}" class="place-card ${cfg.borderClass}${isHighlighted}" data-id="${p.id}">
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="badge badge-num">#${numStr}</span>
+                <span class="badge ${cfg.badgeClass}">${cfg.icon} ${escapeHtml(p.category)}</span>
+                <span class="badge badge-rating">${escapeHtml(p.rating)}</span>
+                <span class="badge ${trBadgeClass}">${escapeHtml(p.transitBadge)}</span>
+              </div>
+              <button
+                type="button"
+                class="btn-fav js-toggle-fav ${isSaved ? 'saved' : ''}"
+                data-id="${p.id}"
+                aria-label="${isSaved ? '取消收藏' : '加入收藏'}"
+                title="${isSaved ? '取消收藏' : '加入收藏'}"
+              >
+                ${isSaved ? '★' : '☆'}
+              </button>
+            </div>
+
+            <h2 class="place-name">${escapeHtml(p.name)}</h2>
+            <p class="place-subtype">${escapeHtml(p.sub)}</p>
+
+            <div class="info-grid">
+              <div class="info-row">
+                <span class="info-icon">🧭</span>
+                <span class="info-text"><strong>交通方式：</strong>${escapeHtml(p.walk)}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-icon">🕒</span>
+                <span class="info-text"><strong>營業時間：</strong>${escapeHtml(p.hours)}</span>
+              </div>
+              <div class="feature-box">
+                💡 ${escapeHtml(p.notes)}
+              </div>
+              <div class="info-row">
+                <span class="info-icon">📍</span>
+                <span class="info-text" style="color:#64748B;font-size:12px;">${escapeHtml(p.address)}</span>
+              </div>
+            </div>
+
+            ${phoneButtonHtml}
+
+            <div class="card-actions-two">
+              <a href="${escapeHtml(gmapUrl)}" class="btn-nav ${gmapBtnClass}">
+                ${gmapBtnLabel}
+              </a>
+              <button
+                type="button"
+                class="btn-nav btn-taxi-card js-open-taxi"
+                data-id="${p.id}"
+              >
+                🚕 給司機看
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      // 投影經緯度至互動式 SVG 畫布
+      function projectToSvg(lat, lng) {
+        const dLat = lat - ORIGIN_LAT;
+        const dLng = lng - ORIGIN_LNG;
+        const rawX = 320 + dLng * 48500;
+        const rawY = 310 - dLat * 60000;
+        return {
+          x: Math.max(30, Math.min(730, rawX)),
+          y: Math.max(30, Math.min(590, rawY))
+        };
+      }
+
+      function renderMapPins(filteredList) {
+        const pinsGroup = document.getElementById('dynamicMapPins');
+        const visibleIds = new Set(filteredList.map((p) => p.id));
+        const placed = [{ x: 320, y: 310 }];
+        let pinsSvg = '';
+
+        PLACES.forEach((p) => {
+          if (!visibleIds.has(p.id)) return;
+          const cfg = CAT_CONFIG[p.category] || { pinColor: '#F59E0B' };
+          const pos = projectToSvg(p.lat, p.lng);
+          let x = pos.x;
+          let y = pos.y;
+
+          let step = 0;
+          while (placed.some((pt) => Math.hypot(pt.x - x, pt.y - y) < 19) && step < 18) {
+            step++;
+            const ang = step * 1.15;
+            const rad = 14 + step * 1.8;
+            x = Math.max(28, Math.min(732, pos.x + Math.cos(ang) * rad));
+            y = Math.max(28, Math.min(592, pos.y + Math.sin(ang) * rad));
+          }
+          placed.push({ x, y });
+
+          const isSel = state.selectedMapId === p.id;
+          const r = isSel ? 13 : 10.5;
+
+          pinsSvg += `
+            <g class="map-pin-group ${isSel ? 'selected' : ''}" data-id="${p.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+              <circle class="pin-bg" cx="0" cy="0" r="${r}" fill="${cfg.pinColor}" stroke="#FFFFFF" stroke-width="2" filter="url(#pinShadow)" />
+              <text x="0" y="3.6" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">${p.id}</text>
+            </g>
+          `;
+        });
+
+        pinsGroup.innerHTML = pinsSvg;
+      }
+
+      function render() {
+        updateCategoryCounts();
+        const filtered = getFilteredPlaces();
+        const isFiltered = state.category !== 'ALL' || state.zone !== 'ALL' || state.scene !== 'ALL' || state.query.trim() !== '';
+
+        document.getElementById('resultCountLabel').textContent = isFiltered
+          ? `符合條件：共 ${filtered.length} 個地點`
+          : `顯示全部 ${filtered.length} 個地點（按距離由近至遠排序）`;
+
+        document.getElementById('resetFiltersBtn').style.display = isFiltered ? 'inline-block' : 'none';
+
+        const container = document.getElementById('cardsContainer');
+        if (filtered.length > 0) {
+          container.innerHTML = filtered.map(renderCardHtml).join('');
+        } else if (state.category === 'FAV') {
+          container.innerHTML = '<div class="empty-state">⭐ 尚未收藏任何地點<br>點擊地點卡片右上角的「☆」即可加入個人收藏清單。</div>';
+        } else {
+          container.innerHTML = '<div class="empty-state">找不到符合條件的地點，請嘗試其他關鍵字或按「重設篩選」。</div>';
+        }
+
+        renderMapPins(filtered);
+      }
+
+      // 事件監聽：頂部「給司機看酒店」
+      document.getElementById('btnHotelTaxiCard').addEventListener('click', () => {
+        openTaxiModal(
+          '〒550-0013 大阪府大阪市西区新町1-24-1',
+          'MIMARU大阪 心斎橋WEST',
+          '新町一丁目・近四つ橋駅 2號出口'
+        );
+      });
+
+      // 關閉與複製司機大字卡
+      document.getElementById('btnTaxiModalClose').addEventListener('click', closeTaxiModal);
+      document.getElementById('taxiModal').addEventListener('click', (e) => {
+        if (e.target.id === 'taxiModal') closeTaxiModal();
+      });
+      document.getElementById('btnTaxiModalCopy').addEventListener('click', () => {
+        if (state.currentTaxiText) {
+          copyToClipboard(state.currentTaxiText, '已複製日文地址與司機提示語 📋');
+        }
+      });
+
+      // 收合／展開位置圖
+      const toggleMapBtn = document.getElementById('toggleMapBtn');
+      const mapDrawer = document.getElementById('mapDrawer');
+
+      toggleMapBtn.addEventListener('click', () => {
+        state.mapOpen = !state.mapOpen;
+        mapDrawer.classList.toggle('open', state.mapOpen);
+        toggleMapBtn.classList.toggle('active', state.mapOpen);
+        toggleMapBtn.setAttribute('aria-expanded', state.mapOpen ? 'true' : 'false');
+        toggleMapBtn.textContent = state.mapOpen ? '🗺️ 收合圖' : '🗺️ 位置圖';
+      });
+
+      // 即時搜尋
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        searchClearBtn.style.display = state.query ? 'flex' : 'none';
+        render();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        searchClearBtn.style.display = 'none';
+        render();
+      });
+
+      // 分類篩選
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        document.querySelectorAll('.cat-tab').forEach((t) => t.classList.remove('active'));
+        btn.classList.add('active');
+        state.category = btn.dataset.cat;
+        render();
+      });
+
+      // 距離篩選
+      document.getElementById('zonePills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        document.querySelectorAll('#zonePills .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.zone = btn.dataset.zone;
+        render();
+      });
+
+      // 交通篩選
+      document.getElementById('scenarioPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.scenario-pill');
+        if (!btn) return;
+        document.querySelectorAll('#scenarioPills .scenario-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.scene = btn.dataset.scene;
+        render();
+      });
+
+      // 重設篩選
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.category = 'ALL';
+        state.zone = 'ALL';
+        state.scene = 'ALL';
+        state.query = '';
+        state.selectedMapId = null;
+        searchInput.value = '';
+        searchClearBtn.style.display = 'none';
+        document.querySelectorAll('.cat-tab').forEach((t) => t.classList.toggle('active', t.dataset.cat === 'ALL'));
+        document.querySelectorAll('#zonePills .filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.zone === 'ALL'));
+        document.querySelectorAll('#scenarioPills .scenario-pill').forEach((b) => b.classList.toggle('active', b.dataset.scene === 'ALL'));
+        render();
+      });
+
+      // 卡片內按鈕委託事件（收藏 / 給司機看）
+      document.querySelector('.main-container').addEventListener('click', (e) => {
+        const favBtn = e.target.closest('.js-toggle-fav');
+        if (favBtn) {
+          const id = Number(favBtn.dataset.id);
+          if (state.favorites.has(id)) {
+            state.favorites.delete(id);
+            showToast('已從我的收藏移除');
+          } else {
+            state.favorites.add(id);
+            showToast('⭐ 已加入我的收藏');
+          }
+          saveFavorites(state.favorites);
+          render();
+          return;
+        }
+
+        const taxiBtn = e.target.closest('.js-open-taxi');
+        if (taxiBtn) {
+          const id = Number(taxiBtn.dataset.id);
+          const place = PLACES.find((item) => item.id === id);
+          if (!place) return;
+          openTaxiModal(place.address, place.jpDest, place.taxiNote || place.sub);
+        }
+      });
+
+      // 地圖圓點點擊
+      document.getElementById('neighborhoodSvg').addEventListener('click', (e) => {
+        const pin = e.target.closest('.map-pin-group');
+        if (!pin) return;
+        const id = Number(pin.dataset.id);
+        if (id === 0) {
+          openTaxiModal(
+            '〒550-0013 大阪府大阪市西区新町1-24-1',
+            'MIMARU大阪 心斎橋WEST',
+            '新町一丁目・近四つ橋駅 2號出口'
+          );
+          return;
+        }
+        state.selectedMapId = id;
+        render();
+        const targetCard = document.getElementById(`place-card-${id}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      // 地圖縮放
+      function applyMapZoom() {
+        const g = document.getElementById('mapViewportGroup');
+        const cx = 320;
+        const cy = 310;
+        const s = state.mapScale;
+        g.setAttribute('transform', `translate(${(cx * (1 - s)).toFixed(1)}, ${(cy * (1 - s)).toFixed(1)}) scale(${s.toFixed(2)})`);
+      }
+
+      document.getElementById('mapZoomIn').addEventListener('click', () => {
+        state.mapScale = Math.min(2.6, state.mapScale + 0.35);
+        applyMapZoom();
+      });
+
+      document.getElementById('mapZoomOut').addEventListener('click', () => {
+        state.mapScale = Math.max(0.85, state.mapScale - 0.35);
+        applyMapZoom();
+      });
+
+      document.getElementById('mapZoomReset').addEventListener('click', () => {
+        state.mapScale = 1;
+        applyMapZoom();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
